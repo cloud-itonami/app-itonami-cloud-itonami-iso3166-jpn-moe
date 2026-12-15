@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-moe
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.moegreenprocurementcompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-moe")
+  (:iri-base "https://itonami.cloud/ns/moe-green-procurement-compliance#")
+
+  (class :moe-green-procurement-compliance/DesignatedProcurementItem
+    (:extends [:kotoba/Resource])
+    (:implements [:moe-green-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :moe-green-procurement-compliance/entityId)
+    (:required [:moe-green-procurement-compliance/entityId :moe-green-procurement-compliance/itemCode :moe-green-procurement-compliance/itemCategory :moe-green-procurement-compliance/judgmentCriteriaVersion :moe-green-procurement-compliance/conformityRequired :moe-green-procurement-compliance/lastUpdated])
+    (:invariant "conformityRequired == true implies judgmentCriteriaVersion is non-empty")
+    (:meaning "Enforces that a designated procurement item cannot be marked conformity-required without a valid judgment criteria version."))
+
+  (class :moe-green-procurement-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:moe-green-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :moe-green-procurement-compliance/entityId)
+    (:required [:moe-green-procurement-compliance/entityId :moe-green-procurement-compliance/phaseName :moe-green-procurement-compliance/phaseOrder :moe-green-procurement-compliance/estimatedDurationDays :moe-green-procurement-compliance/isCompleted :moe-green-procurement-compliance/completedAt])
+    (:invariant "isCompleted == true implies phaseOrder > 1 and all phases with lower phaseOrder are also isCompleted")
+    (:meaning "Ensures compliance phases are strictly ordered and no phase is completed before its predecessor."))
+
+  (class :moe-green-procurement-compliance/ProcurementEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:moe-green-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :moe-green-procurement-compliance/entityId)
+    (:required [:moe-green-procurement-compliance/entityId :moe-green-procurement-compliance/entityName :moe-green-procurement-compliance/entityType :moe-green-procurement-compliance/iso3166Code :moe-green-procurement-compliance/annualProcurementBudget :moe-green-procurement-compliance/registrationDate])
+    (:invariant "isHealthy == false implies activePhaseCount == 0")
+    (:meaning "Guarantees that a governor cannot be marked unhealthy while active phases are still in progress."))
+
+  (class :moe-green-procurement-compliance/EnvironmentalPerformanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:moe-green-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :moe-green-procurement-compliance/entityId)
+    (:required [:moe-green-procurement-compliance/entityId :moe-green-procurement-compliance/performanceMetric :moe-green-procurement-compliance/metricValue :moe-green-procurement-compliance/certificationLevel :moe-green-procurement-compliance/verifiedBy :moe-green-procurement-compliance/verifiedAt])
+    (:invariant "recordedAt is set exactly once and no subsequent update is permitted")
+    (:meaning "Prevents modification of audit ledger entries after they are recorded."))
+
+  (class :moe-green-procurement-compliance/ComplianceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:moe-green-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :moe-green-procurement-compliance/entityId)
+    (:required [:moe-green-procurement-compliance/entityId :moe-green-procurement-compliance/governorName :moe-green-procurement-compliance/stateGraphId :moe-green-procurement-compliance/activePhaseCount :moe-green-procurement-compliance/isHealthy :moe-green-procurement-compliance/lastHeartbeat])
+    (:invariant "certificationLevel is non-empty implies verifiedBy is non-empty and verifiedAt is set")
+    (:meaning "Requires that environmental performance metrics cannot be certified without a verified authority."))
+
+  (class :moe-green-procurement-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:moe-green-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :moe-green-procurement-compliance/entityId)
+    (:required [:moe-green-procurement-compliance/entityId :moe-green-procurement-compliance/actionType :moe-green-procurement-compliance/actorId :moe-green-procurement-compliance/evidenceHash :moe-green-procurement-compliance/decisionOutcome :moe-green-procurement-compliance/recordedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable entry in the compliance audit ledger recording state transitions, decisions, and evidence submissions."))
+
+  (relation :moe-green-procurement-compliance/designatedItemBelongsToPhase
+    (:from :moe-green-procurement-compliance/DesignatedProcurementItem)
+    (:to :moe-green-procurement-compliance/CompliancePhase)
+    (:foreign-key :moe-green-procurement-compliance/entityId))
+
+  (relation :moe-green-procurement-compliance/procurementEntitySubjectToItem
+    (:from :moe-green-procurement-compliance/ProcurementEntity)
+    (:to :moe-green-procurement-compliance/DesignatedProcurementItem)
+    (:foreign-key :moe-green-procurement-compliance/entityId))
+
+  (relation :moe-green-procurement-compliance/performanceRecordSupportsEntity
+    (:from :moe-green-procurement-compliance/EnvironmentalPerformanceRecord)
+    (:to :moe-green-procurement-compliance/ProcurementEntity)
+    (:foreign-key :moe-green-procurement-compliance/entityId))
+
+  (relation :moe-green-procurement-compliance/governorOverseesPhase
+    (:from :moe-green-procurement-compliance/ComplianceGovernor)
+    (:to :moe-green-procurement-compliance/CompliancePhase)
+    (:foreign-key :moe-green-procurement-compliance/entityId))
+
+  (relation :moe-green-procurement-compliance/ledgerEntryRecordsGovernorAction
+    (:from :moe-green-procurement-compliance/AuditLedgerEntry)
+    (:to :moe-green-procurement-compliance/ComplianceGovernor)
+    (:foreign-key :moe-green-procurement-compliance/entityId))
+
+  (action :moe-green-procurement-compliance/advance-compliance-phase
+    (:target :moe-green-procurement-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a compliance phase from in-progress to completed and advances to the next phase in the workflow."))
+
+  (action :moe-green-procurement-compliance/register-designated-item
+    (:target :moe-green-procurement-compliance/DesignatedProcurementItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new designated procurement item and links it to the applicable judgment criteria version."))
+
+  (action :moe-green-procurement-compliance/submit-performance-evidence
+    (:target :moe-green-procurement-compliance/EnvironmentalPerformanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits environmental performance metrics and certification evidence for comprehensive-evaluation contract bids."))
+
+  (action :moe-green-procurement-compliance/initiate-compliance-governor
+    (:target :moe-green-procurement-compliance/ComplianceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Spins up a new Compliance Governor instance bound to a procurement entity's compliance workflow."))
+
+  (action :moe-green-procurement-compliance/append-audit-ledger-entry
+    (:target :moe-green-procurement-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger recording a state transition or decision outcome."))
+
+)
