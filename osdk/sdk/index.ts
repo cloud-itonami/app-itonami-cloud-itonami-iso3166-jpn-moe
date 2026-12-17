@@ -1,22 +1,16 @@
-export {
-  advanceCompliancePhase,
-  appendAuditLedgerEntry,
-  initiateComplianceGovernor,
-  registerDesignatedItem,
-  submitPerformanceEvidence,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ComplianceGovernor,
-  CompliancePhase,
-  DesignatedProcurementItem,
-  EnvironmentalPerformanceRecord,
-  ProcurementEntity,
+  RepositoryAnchor,
+  Iso3166JpnMoeConceptNode,
+  Iso3166JpnMoeCrosswalkEdge,
+  Iso3166JpnMoeReceipt,
+  Iso3166JpnMoeSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

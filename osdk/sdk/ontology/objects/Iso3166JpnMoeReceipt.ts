@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementEntity } from './ProcurementEntity.js';
+import type { Iso3166JpnMoeSchemeEntry } from './Iso3166JpnMoeSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EnvironmentalPerformanceRecord {
+export namespace Iso3166JpnMoeReceipt {
   export type PropertyKeys =
-    | 'certificationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'metricValue'
-    | 'performanceMetric'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedAt'
-    | 'verifiedBy';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly procurementEntities: ProcurementEntity.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166JpnMoeSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace EnvironmentalPerformanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,15 +70,39 @@ export namespace EnvironmentalPerformanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MetricValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly metricValue: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PerformanceMetric'
+     *   display name: 'ReceiptId'
      */
-    readonly performanceMetric: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,47 +121,38 @@ export namespace EnvironmentalPerformanceRecord {
      *   display name: 'VerifiedAt'
      */
     readonly verifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedBy'
-     */
-    readonly verifiedBy: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<
-    EnvironmentalPerformanceRecord,
-    EnvironmentalPerformanceRecord.ObjectSet
-  > {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnMoeReceipt, Iso3166JpnMoeReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnvironmentalPerformanceRecord.Props = keyof EnvironmentalPerformanceRecord.Props,
-  > = $Osdk.Instance<EnvironmentalPerformanceRecord, OPTIONS, K>;
+    K extends keyof Iso3166JpnMoeReceipt.Props = keyof Iso3166JpnMoeReceipt.Props,
+  > = $Osdk.Instance<Iso3166JpnMoeReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnvironmentalPerformanceRecord.Props = keyof EnvironmentalPerformanceRecord.Props,
+    K extends keyof Iso3166JpnMoeReceipt.Props = keyof Iso3166JpnMoeReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EnvironmentalPerformanceRecord extends $ObjectTypeDefinition {
+export interface Iso3166JpnMoeReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EnvironmentalPerformanceRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166JpnMoeReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EnvironmentalPerformanceRecord.ObjectSet;
-    props: EnvironmentalPerformanceRecord.Props;
-    linksType: EnvironmentalPerformanceRecord.Links;
-    strictProps: EnvironmentalPerformanceRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EnvironmentalPerformanceRecord';
-    description: 'A record of environmental performance metrics for a product or service used in comprehensive-evaluation (総合評価) contract bids.';
-    displayName: 'Environmental Performance Record (環境性能記録)';
+    objectSet: Iso3166JpnMoeReceipt.ObjectSet;
+    props: Iso3166JpnMoeReceipt.Props;
+    linksType: Iso3166JpnMoeReceipt.Links;
+    strictProps: Iso3166JpnMoeReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166JpnMoeReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-JPN-MOE.';
+    displayName: 'ISO3166-JPN-MOE Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -149,24 +160,24 @@ export interface EnvironmentalPerformanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      procurementEntities: $ObjectMetadata.Link<ProcurementEntity, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166JpnMoeSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface EnvironmentalPerformanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,15 +205,39 @@ export interface EnvironmentalPerformanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MetricValue'
+       *   display name: 'OntologyVerificationState'
        */
-      metricValue: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PerformanceMetric'
+       *   display name: 'ReceiptId'
        */
-      performanceMetric: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,30 +256,22 @@ export interface EnvironmentalPerformanceRecord extends $ObjectTypeDefinition {
        *   display name: 'VerifiedAt'
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedBy'
-       */
-      verifiedBy: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EnvironmentalPerformanceRecord';
+    rid: 'ri.Iso3166JpnMoeReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EnvironmentalPerformanceRecord = {
+export const Iso3166JpnMoeReceipt = {
   type: 'object',
-  apiName: 'EnvironmentalPerformanceRecord',
+  apiName: 'Iso3166JpnMoeReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EnvironmentalPerformanceRecord',
+    rid: 'ri.Iso3166JpnMoeReceipt',
   },
-} satisfies EnvironmentalPerformanceRecord & {
-  internalDoNotUseMetadata: { rid: string };
-} as EnvironmentalPerformanceRecord;
+} satisfies Iso3166JpnMoeReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnMoeReceipt;
